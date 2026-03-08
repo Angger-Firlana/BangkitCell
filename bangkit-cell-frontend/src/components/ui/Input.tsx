@@ -5,10 +5,11 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   helperText?: string;
+  icon?: React.ReactNode;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, helperText, className, ...props }, ref) => {
+  ({ label, error, helperText, icon, className, ...props }, ref) => {
     return (
       <div className="space-y-1.5 w-full">
         {label && (
@@ -16,16 +17,24 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             {label}
           </label>
         )}
-        <input
-          ref={ref}
-          className={clsx(
-            "w-full px-4 py-2.5 bg-white border rounded-xl text-gray-900 transition-all outline-none",
-            "focus:ring-2 focus:ring-primary/20 focus:border-primary",
-            error ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-200",
-            className
+        <div className="relative">
+          {icon && (
+            <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-gray-400">
+              {icon}
+            </div>
           )}
-          {...props}
-        />
+          <input
+            ref={ref}
+            className={clsx(
+              "w-full bg-white border rounded-xl text-gray-900 transition-all outline-none",
+              "focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600",
+              icon ? "pl-11 pr-4 py-2.5" : "px-4 py-2.5",
+              error ? "border-red-500 focus:border-red-500 focus:ring-red-100" : "border-gray-200",
+              className
+            )}
+            {...props}
+          />
+        </div>
         {error && <p className="text-xs font-medium text-red-500 ml-0.5">{error}</p>}
         {helperText && !error && <p className="text-xs text-gray-500 ml-0.5">{helperText}</p>}
       </div>
