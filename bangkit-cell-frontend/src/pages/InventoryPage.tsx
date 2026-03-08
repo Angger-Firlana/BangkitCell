@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Search, Filter, Plus, AlertTriangle, Package, DollarSign, Barcode, Tag } from 'lucide-react';
-import { clsx } from 'clsx';
 import Modal from '../components/ui/Modal';
 import { Input, Select } from '../components/ui/Input';
 
